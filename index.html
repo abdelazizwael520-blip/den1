@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- عنوان الموقع الذي يظهر في المتصفح -->
+    <title>DENTLEEN | دنت لين - مستلزمات أسنان وتجهيز عيادات في مصر</title>
+    
+    <!-- الكلمات المفتاحية ووصف الموقع لمحركات البحث (SEO) -->
+    <meta name="description" content="دنت لين (Dentleen) - أفضل متجر لمستلزمات طب الأسنان في مصر.">
+    <meta name="keywords" content="مستلزمات أسنان, Dentleen, طب أسنان, منتجات أسنان, SDF">
+    <meta name="author" content="Dentleen">
+    <meta name="robots" content="index, follow">
+    
+    <!-- إعدادات مشاركة الرابط على السوشيال ميديا -->
+    <meta property="og:title" content="Dentleen - مستلزمات طب الأسنان في مصر">
+    <meta property="og:description" content="تسوق أفضل منتجات طب الأسنان مع عروض حصرية.">
+    <meta property="og:image" content="logo.png">
+    <meta property="og:url" content="https://dentleen.com">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- ======================================================= -->
+    <!-- كود تتبع فيسبوك (Meta Pixel Base Code)                  -->
+    <!-- ======================================================= -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1503495197879304');
+    fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1503495197879304&ev=PageView&noscript=1"/>
+    </noscript>
+    <!-- ======================================================= -->
+
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء خط "تجوال" العربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة الأيقونات (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <script id="json-ld-products" type="application/ld+json"></script>
+
+    <!-- تنسيقات CSS الإضافية المخصصة -->
+    <style>
+        /* التمرير السلس للصفحة */
+        html { scroll-behavior: smooth; }
+        
+        /* تنسيق الخط والخلفية الأساسية */
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background-color: #1f1f1f; 
+            color: #e0e0e0; 
+            overflow-x: hidden; 
+        }
+        
+        /* تنسيق كارت المنتج والتأثير عند التمرير عليه */
+        .product-card { 
+            background-color: #2a2a2a; 
+            border: 1px solid #374151; 
+            transition: all 0.3s ease; 
+        }
+        .product-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 20px rgba(45, 212, 191, 0.2); 
+            border-color: #2dd4bf; 
+        }
+        
+        /* تنسيق النوافذ المنبثقة (المودال) */
+        .modal-overlay { 
+            transition: opacity 0.3s ease-in-out, visibility 0.3s; 
+            opacity: 0; 
+            visibility: hidden; 
+            pointer-events: none; 
+        }
+        .modal-overlay.open { 
+            opacity: 1; 
+            visibility: visible; 
+            pointer-events: auto; 
+        }
+        .modal-content { 
+            transform: scale(0.95); 
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
+        }
+        .modal-overlay.open .modal-content { 
+            transform: scale(1); 
+        }
+        
+        /* صفحة عرض المنتج بالكامل */
+        .full-page-view {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: #1f1f1f; z-index: 2000; overflow-y: auto;
+            transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .full-page-view.active { transform: translateX(0); }
+        
+        /* تأثيرات الظهور عند التمرير لأسفل */
+        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+        
+        /* تصميم شاشة التحميل */
+        #loading-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999;
+            display: flex; justify-content: center; align-items: center; backdrop-filter: blur(5px);
+        }
+        .spinner {
+            width: 50px; height: 50px; border: 5px solid #2dd4bf; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        /* تصميم شريط التمرير (Scrollbar) */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1f1f1f; }
+        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2dd4bf; }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <!-- طبقة التحميل (تظهر عند معالجة طلب) -->
+    <div id="loading-overlay" style="display: none;">
+        <div class="text-center">
+            <div class="spinner mb-4 mx-auto"></div>
+            <p class="text-teal-400 font-bold">جاري المعالجة...</p>
+            <button onclick="window.showLoading(false)" class="mt-4 text-sm text-gray-400 underline hover:text-white">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- مودال الرسائل (لعرض التنبيهات للمستخدم) -->
+    <div id="message-modal" class="modal-overlay fixed inset-0 z-[5000] flex items-center justify-center bg-black/90 backdrop-blur-sm px-4">
+        <div class="modal-content bg-gray-800 border border-teal-600 p-6 rounded-3xl max-w-sm w-full text-center shadow-2xl">
+            <div class="mx-auto w-14 h-14 bg-teal-900/50 rounded-full flex items-center justify-center mb-4 border border-teal-500/30">
+                <i class="fas fa-bell text-2xl text-teal-400"></i>
+            </div>
+            <h3 id="msg-modal-title" class="text-xl font-bold text-white mb-2">تنبيه</h3>
+            <p id="msg-modal-body" class="text-gray-300 mb-6 text-sm leading-relaxed">رسالة النظام هنا</p>
+            <button onclick="window.closeCustomAlert()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-xl transition shadow-lg">حسناً</button>
+        </div>
+    </div>
+
+    <!-- الهيدر (الشريط العلوي) -->
+    <header class="bg-gray-900/95 backdrop-blur-md shadow-lg p-4 sticky top-0 z-50 border-b border-gray-700">
+        <div class="container mx-auto flex justify-between items-center relative">
+            
+            <!-- اللوجو -->
+            <div class="flex items-center gap-4">
+                <img src="logo.png" alt="Dentleen" class="h-10 w-auto cursor-pointer hover:opacity-80 transition" onclick="window.showMainView()">
+            </div>
+            
+            <!-- روابط التنقل (تظهر في الشاشات الكبيرة) -->
+            <nav class="hidden md:flex items-center gap-6 font-medium">
+                <a href="#products" onclick="window.showMainView()" class="hover:text-teal-400 transition">المنتجات</a>
+                <a href="#offers" onclick="window.showMainView()" class="hover:text-red-400 transition">العروض</a>
+                <a href="#feedback-section" onclick="window.showMainView()" class="hover:text-blue-400 transition">آراء العملاء</a>
+                <a href="#contact-us" onclick="window.showMainView()" class="hover:text-green-400 transition">تواصل معنا</a>
+            </nav>
+            
+            <!-- زر القائمة للموبايل -->
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-gray-300 text-2xl p-2" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للموبايل -->
+        <div id="mobile-menu" class="hidden bg-gray-800 p-4 absolute top-full w-full left-0 border-t border-gray-700 text-center space-y-4 shadow-xl z-40">
+             <a href="#products" onclick="window.showMainView();window.toggleMobileMenu()" class="block py-2 text-teal-400 border-b border-gray-700">المنتجات</a>
+             <a href="#offers" onclick="window.showMainView();window.toggleMobileMenu()" class="block py-2 text-red-400 border-b border-gray-700">العروض</a>
+             <a href="#feedback-section" onclick="window.showMainView();window.toggleMobileMenu()" class="block py-2 text-blue-400 border-b border-gray-700">آراء العملاء</a>
+             <a href="#contact-us" onclick="window.showMainView();window.toggleMobileMenu()" class="block py-2 text-green-400">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- الحاوية الرئيسية للموقع -->
+    <div id="main-view" class="transition-opacity duration-300">
+
+        <!-- القسم الأول (البانر الرئيسي - Hero Section) -->
+        <section class="relative bg-gray-800 py-16 md:py-24 overflow-hidden">
+            <!-- أيقونة خلفية شفافة -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <i class="fas fa-tooth absolute top-10 left-10 text-9xl text-teal-500"></i>
+            </div>
+            
+            <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-10 relative z-10">
+                <div class="md:w-1/2 text-center md:text-right">
+                    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                        شريكك الموثوق <br> <span class="text-teal-400">لتجهيز عيادات الأسنان</span>
+                    </h1>
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <!-- زر تصفح المنتجات -->
+                        <a href="#products"
+                           onclick="window.trackFbq('track', 'ViewContent', { content_name: 'Main Page', content_type: 'page' });"
+                           class="bg-teal-500 hover:bg-teal-600 text-white px-8 py-3 rounded-full font-bold shadow-lg transition transform hover:scale-105">
+                         تصفح المنتجات
+                        </a>
+                    </div>
+                </div>
+                <!-- صورة البانر -->
+                <div class="md:w-1/2">
+                    <img src="logo.png" alt="Dentleen" class="w-full max-w-md mx-auto drop-shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المنتجات -->
+        <section id="products" class="py-16 container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-teal-400 mb-8 border-b border-gray-700 pb-4">منتجات طب الأسنان</h2>
+            <!-- سيتم إضافة المنتجات هنا عن طريق الجافاسكريبت -->
+            <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8"></div>
+        </section>
+
+        <!-- قسم العروض والباكدجات -->
+        <section id="offers" class="py-16 bg-gray-800/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-red-500 text-center mb-12">عروض وباكدجات مستلزمات الأسنان</h2>
+                <!-- سيتم إضافة العروض هنا عن طريق الجافاسكريبت -->
+                <div id="offers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- قسم آراء العملاء -->
+        <section id="feedback-section" class="py-16 bg-gray-900 border-t border-gray-700">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-blue-400 text-center mb-12">آراء العملاء عن Dentleen</h2>
+                <div class="mt-12">
+                    <h3 class="text-xl font-bold text-white mb-6 text-center">صور من آراء العملاء</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                        <!-- صور آراء العملاء (يتم تكبيرها عند الضغط عليها) -->
+                        <img src="a.jpg" alt="رأي عميل 1" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="b.jpg" alt="رأي عميل 2" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="c.jpg" alt="رأي عميل 3" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="d.jpg" alt="رأي عميل 4" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="e.jpg" alt="رأي عميل 5" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="f.jpg" alt="رأي عميل 6" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="g.jpg" alt="رأي عميل 7" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="h.jpg" alt="رأي عميل 8" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="i.jpg" alt="رأي عميل 9" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="j.jpg" alt="رأي عميل 10" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="k.jpg" alt="رأي عميل 11" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                        <img src="l.jpg" alt="رأي عميل 12" class="w-full h-32 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition" onclick="window.openImageModal(this.src)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التواصل معنا -->
+        <section id="contact-us" class="py-16 bg-gray-800 border-t border-gray-700">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold text-green-400 mb-8">تواصل معنا</h2>
+                <div class="flex justify-center gap-8">
+                    <!-- زر واتساب -->
+                    <a href="https://wa.me/201508259538"
+                       target="_blank"
+                       onclick="window.trackFbq('track', 'Contact');"
+                       class="text-green-600 hover:text-green-400 text-5xl transition transform hover:scale-110"
+                       title="واتساب - تواصل معنا">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+
+                    <!-- زر فيسبوك -->
+                    <a href="https://www.facebook.com/profile.php?id=61563008606045"
+                       target="_blank"
+                       onclick="window.trackFbq('track', 'Contact');"
+                       class="text-blue-600 hover:text-blue-400 text-5xl transition transform hover:scale-110"
+                       title="فيسبوك - تواصل معنا">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+
+                    <!-- زر اتصال هاتفي -->
+                    <a href="tel:+201508259538"
+                       onclick="window.trackFbq('track', 'Contact');"
+                       class="text-teal-400 hover:text-teal-200 text-5xl transition transform hover:scale-110"
+                       title="اتصل بنا">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- تذييل الصفحة (Footer) -->
+        <footer class="bg-black py-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 Dentleen - مستلزمات طب الأسنان في مصر</p>
+        </footer>
+    </div>
+
+    <!-- صفحة تفاصيل المنتج (تفتح عند الضغط على أي منتج) -->
+    <div id="product-full-view" class="full-page-view p-4 md:p-12 overflow-y-auto">
+        <!-- زر العودة للرئيسية -->
+        <button onclick="window.showMainView()" class="fixed top-6 left-6 z-50 bg-gray-800/80 backdrop-blur text-white p-3 rounded-full hover:bg-gray-700 transition shadow-lg">
+            <i class="fas fa-arrow-right text-xl"></i>
+        </button>
+        
+        <div class="container mx-auto max-w-5xl mt-16 md:mt-12 mb-12">
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                
+                <!-- صورة المنتج -->
+                <div class="space-y-6">
+                    <div class="bg-gray-800 rounded-3xl p-6 flex items-center justify-center shadow-2xl min-h-[300px]">
+                        <img id="fp-image" src="" class="w-full max-h-[400px] object-contain">
+                    </div>
+                </div>
+                
+                <!-- تفاصيل المنتج -->
+                <div class="bg-gray-800/50 p-6 rounded-3xl border border-gray-700">
+                    <h1 id="fp-title" class="text-3xl font-bold text-white mb-4"></h1>
+                    <p id="fp-price" class="text-3xl text-teal-400 font-bold mb-6"></p>
+                    
+                    <!-- وصف المنتج -->
+                    <div id="fp-desc" class="text-gray-300 mb-8 leading-relaxed text-lg"></div>
+                    
+                    <!-- قسم عرض آراء العملاء الخاص بالمنتج (يظهر ويختفي ديناميكياً) -->
+                    <div id="fp-reviews-container" class="hidden mb-8 bg-gray-900/50 p-4 rounded-2xl border border-gray-700">
+                        <h3 class="text-xl font-bold text-blue-400 mb-4 flex items-center gap-2">
+                            <i class="fas fa-comments"></i> آراء العملاء في هذا المنتج
+                        </h3>
+                        <div id="fp-reviews-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <!-- سيتم حقن صور الآراء هنا بواسطة الجافاسكريبت -->
+                        </div>
+                    </div>
+
+                    <!-- زر التواصل للطلب -->
+                    <a href="#contact-us" 
+                       onclick="window.showMainView()" 
+                       class="block w-full text-center bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-xl shadow-lg transition">
+                        تواصل معنا لطلب المنتج
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تكبير الصورة (عند الضغط على صور آراء العملاء) -->
+    <div id="image-modal" class="modal-overlay fixed inset-0 z-[5000] flex items-center justify-center bg-black/95 backdrop-blur-sm px-4" onclick="window.closeImageModal()">
+        <div class="modal-content relative max-w-[90vw] max-h-[90vh]" onclick="event.stopPropagation()">
+            <!-- زر الإغلاق -->
+            <button onclick="window.closeImageModal()" class="absolute top-4 left-4 text-white hover:text-gray-300 z-10"><i class="fas fa-times text-3xl"></i></button>
+            <img id="modal-image" src="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">
+        </div>
+    </div>
+
+    <!-- زر الصعود للأعلى (يظهر عند التمرير لأسفل) -->
+    <button id="scrollToTopBtn" class="fixed bottom-6 right-6 bg-teal-600 text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all z-40"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- كود الجافاسكريبت للتحكم بالموقع -->
+    <script type="module">
+
+        /* =========================================================
+           📦 قاعدة بيانات المنتجات والعروض (مقسمة ومنظمة لسهولة التعديل)
+           ========================================================= */
+        const PRODUCTS_DATA = [
+            
+            // --------------------------------------------------
+            // 🦷 قسم المنتجات الفردية
+            // --------------------------------------------------
+            
+            { 
+                id: 'p1',  
+                name: 'SDF 1ml',                    
+                price: 450,  
+                img: 'sdf.png',            
+                desc: 'Silver Diamine Fluoride 1ml — لإيقاف التسوس وتعقيم قنوات الجذور.', 
+                type: 'product',
+                // reviewImages: ['c.jpg'] // تم ذكره في صورة c
+            },
+            { 
+                id: 'p2',  
+                name: 'SDF 4ml',                    
+                price: 1350, 
+                img: 'sdf.png',            
+                desc: 'Silver Diamine Fluoride 4ml.', 
+                type: 'product',
+                // reviewImages: ['c.jpg'] // تم ذكره في صورة c
+            },
+            { 
+                id: 'p3',  
+                name: 'Caries Detector Dye - أزرق', 
+                price: 160,  
+                img: 'cdd2.jpg',           
+                desc: 'كاشف التسوس جل أزرق — يميّز الأنسجة المصابة بدقة عالية.', 
+                type: 'product',
+                reviewImages: ['c.jpg'] // تم ذكره في صورة c 
+            },
+            { 
+                id: 'p4',  
+                name: 'Caries Detector Dye - أحمر جيل', 
+                price: 240, 
+                img: 'cdd.jpg',        
+                desc: 'كاشف التسوس جيل أحمر — سهل الاستخدام ويُزال بالغسيل.', 
+                type: 'product',
+                reviewImages: ['c.jpg'] // تم ذكره في صورة c
+            },
+            { 
+                id: 'p5',  
+                name: 'MTA 0.25 gm',                
+                price: 55,   
+                img: 'mta.jpg',            
+                desc: 'Mineral Trioxide Aggregate — لعلاج قنوات الجذور وإصلاح الانثقاب.', 
+                type: 'product',
+                reviewImages: ['d.jpg', 'f.jpg'] // تم ذكر الـ MTA وصوره في d و f
+            },
+            { 
+                id: 'p6',  
+                name: 'Etch 5 gm',                  
+                price: 55,   
+                img: 'etch.jpg',           
+                desc: 'حمض الفوسفوريك 37% — لحفر المينا قبل وضع الراتنج.', 
+                type: 'product',
+                reviewImages: ['a.jpg', 'b.jpg', 'c.jpg'] // تم ذكره في هذه الصور الثلاثة
+            },
+            { 
+                id: 'p7',  
+                name: 'EDTA 5 gm',                  
+                price: 70,   
+                img: 'edta.png',           
+                desc: 'EDTA Gel 5g — لتوسيع وتليين جدران قنوات الجذور.', 
+                type: 'product',
+                reviewImages: ['a.jpg'] // تم ذكره مع الـ Etch في صورة a
+            },
+            { 
+                id: 'p8',  
+                name: 'Porcelain Acid Etch 4 gm',   
+                price: 170,  
+                img: 'porclean.png',       
+                desc: 'حمض الهيدروفلوريك — لحفر الخزف والسيراميك قبل اللصق.', 
+                type: 'product',
+                reviewImages: [] 
+            },
+            { 
+                id: 'p9',  
+                name: 'D-Seal 20 gm',               
+                price: 490,  
+                img: 'D-Seal20.JPG',       
+                desc: 'D-Seal Resin Sealer 20g — حشو العصب راتنجي اقتصادي.', 
+                type: 'product',
+                reviewImages: ['g.jpg', 'h.jpg', 'i.jpg' , 'k.jpg' , 'j.jpg'] // آراء عامة عن D-Seal وذكر حجم 20g في h
+            },
+            { 
+                id: 'p10', 
+                name: 'D-Seal 8 gm',                
+                price: 240,  
+                img: 'd-seal 8.PNG',       
+                desc: 'D-Seal Manual Mix 8g — للعيادات المتوسطة الاستخدام.', 
+                type: 'product',
+                reviewImages: ['g.jpg', 'h.jpg', 'i.jpg' , 'k.jpg' , 'j.jpg' ] // صورة e تتحدث عن الـ mix، و h تذكر 8g كهدية
+            },
+            { 
+                id: 'p11', 
+                name: 'D-Seal 12 gm اوتوميكس',     
+                price: 410,  
+                img: 'd-seal12.png',       
+                desc: 'D-Seal Automix 12g — خلط أوتوماتيكي لأعلى دقة ممكنة.', 
+                type: 'product',
+                reviewImages: ['g.jpg', 'h.jpg', 'i.jpg' , 'k.jpg' , 'j.jpg' ] // آراء عامة عن جودة السيلر
+            },
+            { 
+                id: 'p12', 
+                name: 'Hemostatic سائل',            
+                price: 150,  
+                img: 'beld-of.png',        
+                desc: 'سائل وقف النزيف Hemostop — للتحكم الفوري في نزيف اللثة.', 
+                type: 'product',
+                reviewImages: [] 
+            },
+            { 
+                id: 'p13', 
+                name: 'Hemostatic Gel',             
+                price: 90,   
+                img: 'beld-of.png',        
+                desc: 'جيل وقف النزيف Hemostop — تطبيق مضبوط في مناطق ضيقة.', 
+                type: 'product',
+                reviewImages: [] 
+            },
+            { 
+                id: 'p14', 
+                name: 'Spotaway',                   
+                price: 650,  
+                img: 'Spotaway.png',      
+                desc: 'Spotaway — لإزالة البقع وتبييض الأسنان موضعياً.', 
+                type: 'product',
+                reviewImages: [] 
+            },
+            { 
+                id: 'p15', 
+                name: 'HOLDENT 20 gm',              
+                price: 155,  
+                img: 'hole.PNG',           
+                desc: 'كريم تثبيت الأطقم الكاملة — قوة تثبيت عالية طوال اليوم.', 
+                type: 'product',
+                reviewImages: [] 
+            },
+              { 
+                id: 'p16', 
+                name: 'Root Heal',              
+                price: 90,  
+                img:  'root heal.png',           
+                desc: 'منتج معالجة الجذور.', 
+                type: 'product',
+                reviewImages: [] 
+            },
+
+            // --------------------------------------------------
+            // 🎁 قسم العروض والباكدجات (Offers)
+            // --------------------------------------------------
+            
+            { 
+                id: 'o1',  
+                name: 'باكدج التوفير الشامل',       
+                price: 260,  
+                img: 'bakedg.png',         
+                desc: 'يشمل: Etch + EDTA + MTA + Resin Sealer + Caries Detector.', 
+                type: 'offer',
+                reviewImages: []
+            },
+            { 
+                id: 'o2',  
+                name: 'Offer 1: Endo Basic',        
+                price: 370,  
+                img: 'file.png',           
+                desc: 'D-seal 8g + File Mani #10 — مستلزمات العصب الأساسية.', 
+                type: 'offer',
+                reviewImages: [] 
+            },
+            { 
+                id: 'o3',  
+                name: 'Offer 2: Fiber Post Kit',    
+                price: 320,  
+                img: 'ever x .png',        
+                desc: 'Caries Detector + Ever X Fiber Post — ترميم شامل.', 
+                type: 'offer',
+                reviewImages: [] 
+            },
+            { 
+                id: 'o4',  
+                name: 'Offer 3: Bonding Master',    
+                price: 620,  
+                img: 'bond.png',           
+                desc: 'Caries Detector + Etch + Bond Bisco — لأعلى قوة لصق.', 
+                type: 'offer',
+                reviewImages: [] 
+            },
+            { 
+                id: 'o5',  
+                name: 'Offer 4: Tokuyama Special',  
+                price: 1300, 
+                img: 'tok.png',            
+                desc: 'D-seal 20g + Syringe Tokuyama — عرض المختبرات المتخصصة.', 
+                type: 'offer',
+                reviewImages: [] 
+            },
+            { 
+                id: 'o6',  
+                name: 'Offer 5: Gutta Percha Deal', 
+                price: 550,  
+                img: 'guta.png',           
+                desc: 'D-seal 20g + Gutta Percha — الكومبو المتكامل لحشو العصب.', 
+                type: 'offer',
+                reviewImages: [] 
+            },
+            { 
+                id: 'o7',  
+                name: 'Offer 6: Ever X + Sealer',   
+                price: 400,  
+                img: 'Ever x capsule.png', 
+                desc: 'Ever X Capsule + D-seal 8g — ترميم وعصب في صفقة واحدة.', 
+                type: 'offer',
+                reviewImages: [] 
+            }
+        ];
+
+
+        /* =========================================================
+           ⚙️ دوال المساعدة وتتبع إحصائيات فيسبوك (Pixel)
+           ========================================================= */
+           
+        // دالة آمنة لإرسال بيانات الزيارة لفيسبوك بيكسل
+        window.trackFbq = function(method, event, params) {
+            try {
+                if (typeof window.fbq === 'function') {
+                    if (params) {
+                        window.fbq(method, event, params);
+                    } else {
+                        window.fbq(method, event);
+                    }
+                }
+            } catch (e) {
+                console.warn('[Pixel] trackFbq error:', e);
+            }
+        };
+
+        /* =========================================================
+           🖥️ دوال التحكم في الواجهة (فتح المنتجات، القوائم، إلخ)
+           ========================================================= */
+           
+        // متغير لحفظ المنتج المعروض حالياً (إن لزم الأمر)
+        let currentViewingProduct = null;
+
+        // دالة لفتح صفحة تفاصيل المنتج الكاملة
+        window.openProductPage = (id) => {
+            // البحث عن المنتج المطابق للـ ID
+            const product = PRODUCTS_DATA.find(p => p.id === id);
+            if (!product) return;
+            
+            currentViewingProduct = product;
+
+            // تعبئة بيانات المنتج في الصفحة
+            document.getElementById('fp-title').textContent = product.name;
+            document.getElementById('fp-price').textContent = `${product.price.toLocaleString('ar-EG')} ج.م`;
+            document.getElementById('fp-image').src = product.img;
+            document.getElementById('fp-desc').textContent = product.desc;
+            
+            // معالجة وإظهار صور آراء العملاء الخاصة بالمنتج
+            const reviewsContainer = document.getElementById('fp-reviews-container');
+            const reviewsGrid = document.getElementById('fp-reviews-grid');
+            reviewsGrid.innerHTML = ''; // تفريغ الصور السابقة
+            
+            if (product.reviewImages && product.reviewImages.length > 0) {
+                // إذا كان المنتج يمتلك صور آراء، قم بإنشائها
+                product.reviewImages.forEach(imgSrc => {
+                    const imgEl = document.createElement('img');
+                    imgEl.src = imgSrc;
+                    imgEl.alt = "رأي عميل في " + product.name;
+                    imgEl.className = "w-full h-24 object-cover rounded-lg shadow-md cursor-pointer hover:opacity-80 transition";
+                    imgEl.onclick = () => window.openImageModal(imgSrc); // فتح الصورة مكبرة عند الضغط عليها
+                    reviewsGrid.appendChild(imgEl);
+                });
+                reviewsContainer.classList.remove('hidden'); // إظهار قسم الآراء
+            } else {
+                // إذا لم يكن هناك صور، إخفاء القسم بالكامل
+                reviewsContainer.classList.add('hidden');
+            }
+            
+            // إظهار صفحة المنتج
+            document.getElementById('product-full-view').classList.add('active');
+
+            // إرسال حدث لفيسبوك بيكسل بأن العميل شاهد منتجاً
+            window.trackFbq('track', 'ViewContent', {
+                content_ids: [product.id],
+                content_name: product.name,
+                content_type: 'product',
+                value: product.price,
+                currency: 'EGP'
+            });
+        };
+
+        // دالة للعودة إلى الصفحة الرئيسية للموقع
+        window.showMainView = () => {
+            document.getElementById('product-full-view').classList.remove('active');
+            document.getElementById('main-view').classList.remove('hidden');
+        };
+
+        // دالة لفتح وإغلاق القائمة الجانبية للموبايل
+        window.toggleMobileMenu = () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+
+        // دالة لإظهار/إخفاء شاشة "جاري المعالجة"
+        window.showLoading = (show) => {
+            const el = document.getElementById('loading-overlay');
+            if (show) { 
+                el.style.display = 'flex'; 
+                setTimeout(() => el.style.display = 'none', 10000); 
+            } else { 
+                el.style.display = 'none'; 
+            }
+        };
+
+        // دوال إظهار وإغلاق التنبيهات المخصصة
+        window.showCustomAlert = (title, body) => {
+            document.getElementById('msg-modal-title').innerText = title;
+            document.getElementById('msg-modal-body').innerText = body;
+            document.getElementById('message-modal').classList.add('open');
+        };
+        window.closeCustomAlert = () => { 
+            document.getElementById('message-modal').classList.remove('open'); 
+        };
+
+        // دوال فتح وإغلاق نافذة الصور المكبرة
+        window.openImageModal = (src) => {
+            document.getElementById('modal-image').src = src;
+            document.getElementById('image-modal').classList.add('open');
+        };
+        window.closeImageModal = () => { 
+            document.getElementById('image-modal').classList.remove('open'); 
+        };
+
+
+        /* =========================================================
+           🎨 كود بناء عناصر الصفحة (توليد المنتجات والعروض)
+           ========================================================= */
+           
+        // إعداد مراقب لتفعيل تأثيرات الظهور عند التمرير (Scroll Animation)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { 
+                if (entry.isIntersecting) entry.target.classList.add('is-visible'); 
+            });
+        });
+
+        // تحديد الحاويات التي سنضع بداخلها المنتجات والعروض
+        const pGrid = document.getElementById('products-grid');
+        const oGrid = document.getElementById('offers-grid');
+
+        // المرور على قاعدة البيانات وبناء كارت لكل منتج/عرض
+        PRODUCTS_DATA.forEach(p => {
+            // التصميم الخاص بكارت المنتج الواحد
+            const cardHTML = `
+                <div class="product-card rounded-2xl overflow-hidden cursor-pointer group reveal-on-scroll" onclick="window.openProductPage('${p.id}')">
+                    
+                    <!-- صورة الكارت -->
+                    <div class="h-48 bg-gray-700/50 flex items-center justify-center p-4">
+                        <img src="${p.img}" alt="${p.name}" loading="lazy" class="h-full object-contain" onerror="this.src='https://placehold.co/200?text=صورة+غير+متوفرة'">
+                    </div>
+                    
+                    <!-- تفاصيل الكارت (الاسم والسعر) -->
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-lg text-white mb-2">${p.name}</h3>
+                        <div class="text-teal-400 font-bold text-xl mb-2">${p.price} ج.م</div>
+                        <p class="text-sm text-gray-400 mt-2 bg-gray-700/50 py-2 rounded-lg hover:bg-gray-700 transition">عرض التفاصيل والطلب</p>
+                    </div>
+                </div>`;
+            
+            // إذا كان العنصر "عرض" ضعه في شبكة العروض، وإلا في شبكة المنتجات
+            if (p.type === 'offer') {
+                oGrid.innerHTML += cardHTML;
+            } else {
+                pGrid.innerHTML += cardHTML;
+            }
+        });
+
+        // تطبيق مراقب الحركة (الانيميشن) على جميع الكروت المضافة
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        
+        // تفعيل زر إظهار القائمة في الموبايل
+        document.getElementById('mobile-menu-btn').addEventListener('click', window.toggleMobileMenu);
+
+    </script>
+</body>
+</html>
